@@ -96,7 +96,7 @@ fn between(t: DatePoint, e: DatePoint) -> Result<Duration> {
         m -= k;
     }
     d.days = (d.add_to(t)?.wall()?.date().duration_until(ew.date()).as_secs() / 86400) as i32;
-    if past(d.add_to(t)?) {
+    while d.days * k > 0 && past(d.add_to(t)?) {
         d.days -= k
     }
     d.micros = e.instant.as_microsecond() - d.add_to(t)?.instant.as_microsecond();
@@ -210,8 +210,8 @@ impl DatePointExt for DatePoint {
             Unit::Day => Period::from_day(y, m, t.day() as i32, z, b),
             Unit::IsoWeek => Period::from_iso_week(i32::from(w.year()), w.week() as i32, z, b),
             Unit::Month => Period::from_month(y, m, z, b),
-            Unit::Quarter => Period::from_quarter(y, m / 3 + 1, z, b),
-            Unit::Semester => Period::from_semester(y, m / 6 + 1, z, b),
+            Unit::Quarter => Period::from_quarter(y, (m - 1) / 3 + 1, z, b),
+            Unit::Semester => Period::from_semester(y, (m - 1) / 6 + 1, z, b),
             Unit::Year => Period::from_year(y, z, b),
             Unit::IsoYear => Period::from_iso_year(i32::from(w.year()), z, b),
         }
@@ -332,12 +332,7 @@ impl Period {
     pub fn snap_to(self, u: Unit) -> Result<Self> {
         let a = self.start.unit(u, self.b)?;
         let b = self.end.unit(u, self.b)?;
-        let aligned = if u == Unit::IsoYear {
-            self.end.wall()?.year() + 1 == b.end.wall()?.iso_week_date().year()
-                && self.end.wall()?.time() == Time::MIN
-        } else {
-            self.end == b.start
-        };
+        let aligned = self.end == b.start;
         Self::from_date(a.start, if aligned { self.end } else { b.end }, self.b)
     }
     fn walk(self, d: Duration, k: i32) -> impl Iterator<Item = Result<DatePoint>> {

@@ -21,8 +21,17 @@ A local day in Brussels on 31 March 2024 lasts 23 hours. Adding a month to 31 Ja
 Use the inner vector for push, clear, iteration, sort and indexing. Use iterators for map, filter, any and fold. The get, set, remove and insert methods accept negative indexes.
 The union combines overlaps. A merge returns one enclosing interval even if it spans a gap.
 When both dates tie, merge and intersection keep the first argument’s flags.
-The quarter and semester helpers follow 5.4.0’s one-based month division, so March
-selects the quarter beginning in April.
+In March, June, September and December, version 5.4.0 returns the next quarter, and in June
+and December the next semester. This package returns the one that contains the date, as
+upstream’s main branch does since [#146](https://github.com/thephpleague/period/pull/146).
+
+Snapping to ISO years moves the end to the next boundary unless it already lies on one.
+Version 5.4.0 can leave the end inside the year, or add a year to an aligned end.
+
+A local time in a repeated hour means its first pass, unless you give an instant in the
+second one. A missing local time moves forward past the gap. PHP can pick the second pass,
+keep a shifted midnight for the end of a month, or step a range of hours by local time.
+Compare those results around clock changes when you migrate.
 
 ## Limits and differences
 

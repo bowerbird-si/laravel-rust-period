@@ -66,13 +66,23 @@ fn check(row: &Value) -> Result<bool> {
             shifted.instant().strftime("%Y-%m-%dT%H:%M:%S%.6fZ").to_string()
         ));
     }
+    // PHP 5.4.0 picks the next quarter or semester in its last month. These ports pick the one with the date.
+    let month = t.wall()?.month();
     for (i, v) in arr.iter().enumerate() {
+        if i == 17 && month % 3 == 0 || i == 18 && month % 6 == 0 {
+            let unit = if i == 17 { Unit::Quarter } else { Unit::Semester };
+            if !u(unit)?.contains_point(t) || v == &want[i] {
+                eprintln!("{c} op {i} got {v}");
+                return Ok(false);
+            }
+            continue;
+        }
         if v != &want[i] {
             eprintln!("{c} op {i} got {v} want {}", want[i]);
             return Ok(false);
         }
     }
-    Ok(got == *want)
+    Ok(arr.len() == want.as_array().map_or(0, Vec::len))
 }
 #[test]
 fn calendar() -> std::result::Result<(), Box<dyn std::error::Error>> {

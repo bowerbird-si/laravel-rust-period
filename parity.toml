@@ -696,16 +696,18 @@ tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
 [[ability]]
 id = "datepoint.quarter"
 upstream = "DatePoint::quarter"
-status = "covered"
+status = "diverged"
 core = true
 tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+reason = "PHP 5.4.0 returns the next quarter or semester in its last month. This port returns the one that contains the date."
 
 [[ability]]
 id = "datepoint.semester"
 upstream = "DatePoint::semester"
-status = "covered"
+status = "diverged"
 core = true
 tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+reason = "PHP 5.4.0 returns the next quarter or semester in its last month. This port returns the one that contains the date."
 
 [[ability]]
 id = "datepoint.year"
@@ -1326,16 +1328,18 @@ tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
 [[ability]]
 id = "period.snaptoquarter"
 upstream = "Period::snapToQuarter"
-status = "covered"
+status = "diverged"
 core = true
 tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+reason = "PHP 5.4.0 returns the next quarter or semester in its last month. This port returns the one that contains the date."
 
 [[ability]]
 id = "period.snaptosemester"
 upstream = "Period::snapToSemester"
-status = "covered"
+status = "diverged"
 core = true
 tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+reason = "PHP 5.4.0 returns the next quarter or semester in its last month. This port returns the one that contains the date."
 
 [[ability]]
 id = "period.snaptoyear"
@@ -1347,9 +1351,10 @@ tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
 [[ability]]
 id = "period.snaptoisoyear"
 upstream = "Period::snapToIsoYear"
-status = "covered"
+status = "diverged"
 core = true
 tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+reason = "PHP 5.4.0 can leave the end inside the ISO year or add a year to an aligned end. This port rounds up to the next boundary."
 
 [[ability]]
 id = "period.daterangeforward"
