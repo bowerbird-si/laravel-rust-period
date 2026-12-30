@@ -71,6 +71,22 @@ fn chart() -> std::result::Result<(), Box<dyn std::error::Error>> {
         ..Default::default()
     };
     assert_eq!(labels.generate(2)?, ["Z", "AA"]);
+    let roman = Labels {
+        roman: true,
+        prefix: "(".into(),
+        suffix: ")".into(),
+        ..Default::default()
+    };
+    assert_eq!(roman.format("xiv")?, "(XIV)");
+    assert_eq!(roman.generate(2)?, ["()", "(I)"]);
+    assert!(
+        Labels {
+            prefix: "\n".into(),
+            ..Default::default()
+        }
+        .format("A")
+        .is_err()
+    );
     assert_eq!(
         Labels {
             start: 4,

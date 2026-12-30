@@ -149,6 +149,25 @@ pub struct Labels {
     pub suffix: String,
 }
 impl Labels {
+    /// Apply Roman letter case and affixes to an existing label.
+    pub fn format(&self, label: &str) -> Result<String> {
+        if self.prefix.len() > 128 || self.suffix.len() > 128 || label.len() > 4096 {
+            return Err(Error::Limit);
+        }
+        if self.prefix.contains(['\r', '\n']) || self.suffix.contains(['\r', '\n']) {
+            return Err(Error::Format);
+        }
+        let mut text = label.to_owned();
+        if self.roman && self.latin.is_empty() {
+            if self.lower {
+                text.make_ascii_lowercase()
+            } else {
+                text.make_ascii_uppercase()
+            }
+        }
+        Ok(format!("{}{text}{}", self.prefix, self.suffix))
+    }
+
     /// Generate at most 10,000 labels.
     pub fn generate(&self, n: usize) -> Result<Vec<String>> {
         if n > 10000
@@ -180,7 +199,7 @@ impl Labels {
                 }
                 s
             } else if self.roman {
-                if !(1..=3999).contains(&value) {
+                if value > 3999 {
                     return Err(Error::Format);
                 }
                 let mut s = String::new();
@@ -204,14 +223,11 @@ impl Labels {
                         s.push_str(symbol)
                     }
                 }
-                if self.lower {
-                    s.make_ascii_lowercase()
-                }
                 s
             } else {
                 value.to_string()
             };
-            out.push(format!("{}{label}{}", self.prefix, self.suffix))
+            out.push(self.format(&label)?)
         }
         if self.reverse {
             out.reverse()
