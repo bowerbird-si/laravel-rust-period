@@ -73,6 +73,9 @@ See the [guide](https://github.com/bowerbird-si/laravel-rust-period/blob/main/do
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-go-period`](https://github.com/bowerbird-si/laravel-go-period): the Go version of this package.
 <!-- /kit:related -->
 
 ## Contributing
