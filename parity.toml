@@ -23,19 +23,1589 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 64
 source = "self"
 
 [parity]
-level = "partial"
+level = "core"
 verified = 2026-12-30
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of league/period"
-status = "planned"
+id = "bounds.parseiso80000"
+upstream = "Bounds::parseIso80000"
+status = "covered"
 core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.parsebourbaki"
+upstream = "Bounds::parseBourbaki"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.buildiso80000"
+upstream = "Bounds::buildIso80000"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.buildbourbaki"
+upstream = "Bounds::buildBourbaki"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.isstartincluded"
+upstream = "Bounds::isStartIncluded"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.isendincluded"
+upstream = "Bounds::isEndIncluded"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.equalsstart"
+upstream = "Bounds::equalsStart"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.equalsend"
+upstream = "Bounds::equalsEnd"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.includestart"
+upstream = "Bounds::includeStart"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.includeend"
+upstream = "Bounds::includeEnd"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.excludestart"
+upstream = "Bounds::excludeStart"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.excludeend"
+upstream = "Bounds::excludeEnd"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.replacestart"
+upstream = "Bounds::replaceStart"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "bounds.replaceend"
+upstream = "Bounds::replaceEnd"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "affixlabel.construct"
+upstream = "AffixLabel::__construct"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "affixlabel.generate"
+upstream = "AffixLabel::generate"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "affixlabel.format"
+upstream = "AffixLabel::format"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "alignment.frompadding"
+upstream = "Alignment::fromPadding"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "alignment.topadding"
+upstream = "Alignment::toPadding"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "chart.stroke"
+upstream = "Chart::stroke"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "color.posix"
+upstream = "Color::posix"
+status = "diverged"
+reason = "The text renderer omits terminal colour escapes."
+
+[[ability]]
+id = "color.rainbow"
+upstream = "Color::rainBow"
+status = "diverged"
+reason = "The text renderer omits terminal colour escapes."
+
+[[ability]]
+id = "data.count"
+upstream = "Data::count"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "data.getiterator"
+upstream = "Data::getIterator"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "data.jsonserialize"
+upstream = "Data::jsonSerialize"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "data.isempty"
+upstream = "Data::isEmpty"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "data.labels"
+upstream = "Data::labels"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "data.items"
+upstream = "Data::items"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "data.length"
+upstream = "Data::length"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "data.labelmaxlength"
+upstream = "Data::labelMaxLength"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "data.append"
+upstream = "Data::append"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "data.appendall"
+upstream = "Data::appendAll"
+status = "diverged"
+reason = "The dataset and native row collection replace the PHP interface."
+
+[[ability]]
+id = "dataset.construct"
+upstream = "Dataset::__construct"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "dataset.fromitems"
+upstream = "Dataset::fromItems"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "dataset.fromiterable"
+upstream = "Dataset::fromIterable"
+status = "diverged"
+reason = "Rows use native collections and iterators."
+
+[[ability]]
+id = "dataset.appendall"
+upstream = "Dataset::appendAll"
+status = "diverged"
+reason = "Rows use native collections and iterators."
+
+[[ability]]
+id = "dataset.append"
+upstream = "Dataset::append"
+status = "diverged"
+reason = "Rows use native collections and iterators."
+
+[[ability]]
+id = "dataset.count"
+upstream = "Dataset::count"
+status = "diverged"
+reason = "Rows use native collections and iterators."
+
+[[ability]]
+id = "dataset.getiterator"
+upstream = "Dataset::getIterator"
+status = "diverged"
+reason = "Rows use native collections and iterators."
+
+[[ability]]
+id = "dataset.jsonserialize"
+upstream = "Dataset::jsonSerialize"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "dataset.isempty"
+upstream = "Dataset::isEmpty"
+status = "diverged"
+reason = "Rows use native collections and iterators."
+
+[[ability]]
+id = "dataset.labels"
+upstream = "Dataset::labels"
+status = "diverged"
+reason = "Rows use native collections and iterators."
+
+[[ability]]
+id = "dataset.items"
+upstream = "Dataset::items"
+status = "diverged"
+reason = "Rows use native collections and iterators."
+
+[[ability]]
+id = "dataset.length"
+upstream = "Dataset::length"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "dataset.labelmaxlength"
+upstream = "Dataset::labelMaxLength"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "decimalnumber.construct"
+upstream = "DecimalNumber::__construct"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "decimalnumber.format"
+upstream = "DecimalNumber::format"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "decimalnumber.generate"
+upstream = "DecimalNumber::generate"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "ganttchart.construct"
+upstream = "GanttChart::__construct"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "ganttchart.stroke"
+upstream = "GanttChart::stroke"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "ganttchartconfig.construct"
+upstream = "GanttChartConfig::__construct"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.fromstream"
+upstream = "GanttChartConfig::fromStream"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.fromoutput"
+upstream = "GanttChartConfig::fromOutput"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.fromrandomcolor"
+upstream = "GanttChartConfig::fromRandomColor"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.fromrainbow"
+upstream = "GanttChartConfig::fromRainbow"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.startexcludedcharacter"
+upstream = "GanttChartConfig::startExcludedCharacter"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.output"
+upstream = "GanttChartConfig::output"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.startincludedcharacter"
+upstream = "GanttChartConfig::startIncludedCharacter"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.endexcludedcharacter"
+upstream = "GanttChartConfig::endExcludedCharacter"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.endincludedcharacter"
+upstream = "GanttChartConfig::endIncludedCharacter"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.width"
+upstream = "GanttChartConfig::width"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.bodycharacter"
+upstream = "GanttChartConfig::bodyCharacter"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.spacecharacter"
+upstream = "GanttChartConfig::spaceCharacter"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.colors"
+upstream = "GanttChartConfig::colors"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.leftmarginsize"
+upstream = "GanttChartConfig::leftMarginSize"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.gapsize"
+upstream = "GanttChartConfig::gapSize"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "ganttchartconfig.labelalignment"
+upstream = "GanttChartConfig::labelAlignment"
+status = "diverged"
+reason = "The plain-text configuration uses native fields and checked dimensions."
+
+[[ability]]
+id = "labelgenerator.generate"
+upstream = "LabelGenerator::generate"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "labelgenerator.format"
+upstream = "LabelGenerator::format"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "latinletter.construct"
+upstream = "LatinLetter::__construct"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "latinletter.format"
+upstream = "LatinLetter::format"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "latinletter.generate"
+upstream = "LatinLetter::generate"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "lettercase.isupper"
+upstream = "LetterCase::isUpper"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "lettercase.convert"
+upstream = "LetterCase::convert"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "output.writeln"
+upstream = "Output::writeln"
+status = "diverged"
+reason = "Native writers receive plain text and propagate write errors."
+
+[[ability]]
+id = "reverselabel.construct"
+upstream = "ReverseLabel::__construct"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "reverselabel.generate"
+upstream = "ReverseLabel::generate"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "reverselabel.format"
+upstream = "ReverseLabel::format"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "romannumber.construct"
+upstream = "RomanNumber::__construct"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "romannumber.generate"
+upstream = "RomanNumber::generate"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "romannumber.format"
+upstream = "RomanNumber::format"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "streamoutput.construct"
+upstream = "StreamOutput::__construct"
+status = "diverged"
+reason = "Native writers receive plain text and propagate write errors."
+
+[[ability]]
+id = "streamoutput.writeln"
+upstream = "StreamOutput::writeln"
+status = "diverged"
+reason = "Native writers receive plain text and propagate write errors."
+
+[[ability]]
+id = "unabletodrawchart.duetoinvalidpattern"
+upstream = "UnableToDrawChart::dueToInvalidPattern"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "unabletodrawchart.duetoinvalidunicodechar"
+upstream = "UnableToDrawChart::dueToInvalidUnicodeChar"
+status = "diverged"
+reason = "Chart symbols are native characters."
+
+[[ability]]
+id = "unabletodrawchart.duetoinvalidlabel"
+upstream = "UnableToDrawChart::dueToInvalidLabel"
+status = "covered"
+tests = ["crates/laravel-rust-period/tests/operations.rs::chart"]
+
+[[ability]]
+id = "datepoint.set_state"
+upstream = "DatePoint::__set_state"
+status = "diverged"
+core = true
+reason = "Native constructors replace PHP object restoration."
+
+[[ability]]
+id = "datepoint.fromdate"
+upstream = "DatePoint::fromDate"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.fromdatestring"
+upstream = "DatePoint::fromDateString"
+status = "diverged"
+core = true
+reason = "Native layouts and numeric relative units replace the open-ended PHP date grammar."
+
+[[ability]]
+id = "datepoint.fromtimestamp"
+upstream = "DatePoint::fromTimestamp"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.fromformat"
+upstream = "DatePoint::fromFormat"
+status = "diverged"
+core = true
+reason = "Native layouts and numeric relative units replace the open-ended PHP date grammar."
+
+[[ability]]
+id = "datepoint.isbefore"
+upstream = "DatePoint::isBefore"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "datepoint.bordersonstart"
+upstream = "DatePoint::bordersOnStart"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.isstarting"
+upstream = "DatePoint::isStarting"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.isduring"
+upstream = "DatePoint::isDuring"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "datepoint.isending"
+upstream = "DatePoint::isEnding"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.bordersonend"
+upstream = "DatePoint::bordersOnEnd"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.abuts"
+upstream = "DatePoint::abuts"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "datepoint.isafter"
+upstream = "DatePoint::isAfter"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.second"
+upstream = "DatePoint::second"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.minute"
+upstream = "DatePoint::minute"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.hour"
+upstream = "DatePoint::hour"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.day"
+upstream = "DatePoint::day"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "datepoint.isoweek"
+upstream = "DatePoint::isoWeek"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "datepoint.month"
+upstream = "DatePoint::month"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.quarter"
+upstream = "DatePoint::quarter"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "datepoint.semester"
+upstream = "DatePoint::semester"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "datepoint.year"
+upstream = "DatePoint::year"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "datepoint.isoyear"
+upstream = "DatePoint::isoYear"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "duration.set_state"
+upstream = "Duration::__set_state"
+status = "diverged"
+core = true
+reason = "Native constructors replace PHP object restoration."
+
+[[ability]]
+id = "duration.fromisostring"
+upstream = "Duration::fromIsoString"
+status = "diverged"
+core = true
+reason = "Clock components are checked against the native precision and numeric limits."
+
+[[ability]]
+id = "duration.fromdateinterval"
+upstream = "Duration::fromDateInterval"
+status = "diverged"
+core = true
+reason = "Clock components are checked against the native precision and numeric limits."
+
+[[ability]]
+id = "duration.fromnative"
+upstream = "Duration::fromNative"
+status = "diverged"
+core = true
+reason = "Clock components are checked against the native precision and numeric limits."
+
+[[ability]]
+id = "duration.fromseconds"
+upstream = "Duration::fromSeconds"
+status = "diverged"
+core = true
+reason = "Clock components are checked against the native precision and numeric limits."
+
+[[ability]]
+id = "duration.fromchronostring"
+upstream = "Duration::fromChronoString"
+status = "diverged"
+core = true
+reason = "Clock components are checked against the native precision and numeric limits."
+
+[[ability]]
+id = "duration.fromtimestring"
+upstream = "Duration::fromTimeString"
+status = "diverged"
+core = true
+reason = "Clock components are checked against the native precision and numeric limits."
+
+[[ability]]
+id = "duration.fromdatestring"
+upstream = "Duration::fromDateString"
+status = "diverged"
+core = true
+reason = "Native layouts and numeric relative units replace the open-ended PHP date grammar."
+
+[[ability]]
+id = "duration.adjustedto"
+upstream = "Duration::adjustedTo"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "inaccessibleinterval.duetoinvalidindex"
+upstream = "InaccessibleInterval::dueToInvalidIndex"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "invalidinterval.duetoendpointmismatch"
+upstream = "InvalidInterval::dueToEndPointMismatch"
+status = "diverged"
+core = true
+reason = "Typed errors replace PHP exception factories."
+
+[[ability]]
+id = "invalidinterval.duetoinvaliddateformat"
+upstream = "InvalidInterval::dueToInvalidDateFormat"
+status = "diverged"
+core = true
+reason = "Typed errors replace PHP exception factories."
+
+[[ability]]
+id = "invalidinterval.duetoinvalidrelativedateformat"
+upstream = "InvalidInterval::dueToInvalidRelativeDateFormat"
+status = "diverged"
+core = true
+reason = "Typed errors replace PHP exception factories."
+
+[[ability]]
+id = "invalidinterval.duetoinvaliddateperiod"
+upstream = "InvalidInterval::dueToInvalidDatePeriod"
+status = "diverged"
+core = true
+reason = "Typed errors replace PHP exception factories."
+
+[[ability]]
+id = "invalidinterval.duetounsupportedversion"
+upstream = "InvalidInterval::dueToUnsupportedVersion"
+status = "diverged"
+core = true
+reason = "Typed errors replace PHP exception factories."
+
+[[ability]]
+id = "invalidinterval.duetounknownnotation"
+upstream = "InvalidInterval::dueToUnknownNotation"
+status = "diverged"
+core = true
+reason = "Typed errors replace PHP exception factories."
+
+[[ability]]
+id = "period.set_state"
+upstream = "Period::__set_state"
+status = "diverged"
+core = true
+reason = "Native constructors replace PHP object restoration."
+
+[[ability]]
+id = "period.fromiso8601"
+upstream = "Period::fromIso8601"
+status = "diverged"
+core = true
+reason = "Native layouts and numeric relative units replace the open-ended PHP date grammar."
+
+[[ability]]
+id = "period.frombourbaki"
+upstream = "Period::fromBourbaki"
+status = "diverged"
+core = true
+reason = "Native layouts and numeric relative units replace the open-ended PHP date grammar."
+
+[[ability]]
+id = "period.fromiso80000"
+upstream = "Period::fromIso80000"
+status = "diverged"
+core = true
+reason = "Native layouts and numeric relative units replace the open-ended PHP date grammar."
+
+[[ability]]
+id = "period.fromdate"
+upstream = "Period::fromDate"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "period.fromtimestamp"
+upstream = "Period::fromTimestamp"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "period.after"
+upstream = "Period::after"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "period.around"
+upstream = "Period::around"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.before"
+upstream = "Period::before"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.fromrange"
+upstream = "Period::fromRange"
+status = "diverged"
+core = true
+reason = "Only finite date ranges with both endpoints are accepted."
+
+[[ability]]
+id = "period.fromyear"
+upstream = "Period::fromYear"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.fromisoyear"
+upstream = "Period::fromIsoYear"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.fromsemester"
+upstream = "Period::fromSemester"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.fromquarter"
+upstream = "Period::fromQuarter"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.frommonth"
+upstream = "Period::fromMonth"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.fromisoweek"
+upstream = "Period::fromIsoWeek"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.fromday"
+upstream = "Period::fromDay"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "period.toiso80000"
+upstream = "Period::toIso80000"
+status = "diverged"
+core = true
+reason = "Native layouts and numeric relative units replace the open-ended PHP date grammar."
+
+[[ability]]
+id = "period.tobourbaki"
+upstream = "Period::toBourbaki"
+status = "diverged"
+core = true
+reason = "Native layouts and numeric relative units replace the open-ended PHP date grammar."
+
+[[ability]]
+id = "period.toiso8601"
+upstream = "Period::toIso8601"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "period.jsonserialize"
+upstream = "Period::jsonSerialize"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.timeduration"
+upstream = "Period::timeDuration"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "period.dateinterval"
+upstream = "Period::dateInterval"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "period.durationcompare"
+upstream = "Period::durationCompare"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.durationgreaterthan"
+upstream = "Period::durationGreaterThan"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.durationgreaterthanorequals"
+upstream = "Period::durationGreaterThanOrEquals"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.durationequals"
+upstream = "Period::durationEquals"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.durationlessthanorequals"
+upstream = "Period::durationLessThanOrEquals"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.durationlessthan"
+upstream = "Period::durationLessThan"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.isbefore"
+upstream = "Period::isBefore"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.bordersonstart"
+upstream = "Period::bordersOnStart"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.meetsonstart"
+upstream = "Period::meetsOnStart"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.isstartedby"
+upstream = "Period::isStartedBy"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.isduring"
+upstream = "Period::isDuring"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.contains"
+upstream = "Period::contains"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.equals"
+upstream = "Period::equals"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "period.isendedby"
+upstream = "Period::isEndedBy"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.meetsonend"
+upstream = "Period::meetsOnEnd"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.bordersonend"
+upstream = "Period::bordersOnEnd"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.isafter"
+upstream = "Period::isAfter"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.abuts"
+upstream = "Period::abuts"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.meets"
+upstream = "Period::meets"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.overlaps"
+upstream = "Period::overlaps"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.timedurationdiff"
+upstream = "Period::timeDurationDiff"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.dateintervaldiff"
+upstream = "Period::dateIntervalDiff"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.rangeforward"
+upstream = "Period::rangeForward"
+status = "diverged"
+core = true
+reason = "A step that does not advance returns an error."
+
+[[ability]]
+id = "period.rangebackwards"
+upstream = "Period::rangeBackwards"
+status = "diverged"
+core = true
+reason = "A step that does not advance returns an error."
+
+[[ability]]
+id = "period.splitforward"
+upstream = "Period::splitForward"
+status = "diverged"
+core = true
+reason = "A step that does not advance returns an error."
+
+[[ability]]
+id = "period.splitbackwards"
+upstream = "Period::splitBackwards"
+status = "diverged"
+core = true
+reason = "A step that does not advance returns an error."
+
+[[ability]]
+id = "period.diff"
+upstream = "Period::diff"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.gap"
+upstream = "Period::gap"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.subtract"
+upstream = "Period::subtract"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.intersect"
+upstream = "Period::intersect"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.union"
+upstream = "Period::union"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.merge"
+upstream = "Period::merge"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.startingon"
+upstream = "Period::startingOn"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.endingon"
+upstream = "Period::endingOn"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.boundedby"
+upstream = "Period::boundedBy"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.withdurationafterstart"
+upstream = "Period::withDurationAfterStart"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.withdurationbeforeend"
+upstream = "Period::withDurationBeforeEnd"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.movestartdate"
+upstream = "Period::moveStartDate"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.moveenddate"
+upstream = "Period::moveEndDate"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.move"
+upstream = "Period::move"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.expand"
+upstream = "Period::expand"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.snaptosecond"
+upstream = "Period::snapToSecond"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.snaptominute"
+upstream = "Period::snapToMinute"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.snaptohour"
+upstream = "Period::snapToHour"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.snaptoday"
+upstream = "Period::snapToDay"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.snaptoisoweek"
+upstream = "Period::snapToIsoWeek"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.snaptomonth"
+upstream = "Period::snapToMonth"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "period.snaptoquarter"
+upstream = "Period::snapToQuarter"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.snaptosemester"
+upstream = "Period::snapToSemester"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.snaptoyear"
+upstream = "Period::snapToYear"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.snaptoisoyear"
+upstream = "Period::snapToIsoYear"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "period.daterangeforward"
+upstream = "Period::dateRangeForward"
+status = "diverged"
+core = true
+reason = "A step that does not advance returns an error."
+
+[[ability]]
+id = "period.daterangebackwards"
+upstream = "Period::dateRangeBackwards"
+status = "diverged"
+core = true
+reason = "A step that does not advance returns an error."
+
+[[ability]]
+id = "period.fromdaterange"
+upstream = "Period::fromDateRange"
+status = "diverged"
+core = true
+reason = "Only finite date ranges with both endpoints are accepted."
+
+[[ability]]
+id = "sequence.construct"
+upstream = "Sequence::__construct"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.length"
+upstream = "Sequence::length"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.totaltimeduration"
+upstream = "Sequence::totalTimeDuration"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.gaps"
+upstream = "Sequence::gaps"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.intersections"
+upstream = "Sequence::intersections"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.unions"
+upstream = "Sequence::unions"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.subtract"
+upstream = "Sequence::subtract"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "sequence.some"
+upstream = "Sequence::some"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.every"
+upstream = "Sequence::every"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "sequence.tolist"
+upstream = "Sequence::toList"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.jsonserialize"
+upstream = "Sequence::jsonSerialize"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "sequence.getiterator"
+upstream = "Sequence::getIterator"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.count"
+upstream = "Sequence::count"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.offsetexists"
+upstream = "Sequence::offsetExists"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.offsetget"
+upstream = "Sequence::offsetGet"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.offsetunset"
+upstream = "Sequence::offsetUnset"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.offsetset"
+upstream = "Sequence::offsetSet"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.isempty"
+upstream = "Sequence::isEmpty"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.contains"
+upstream = "Sequence::contains"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/calendar.rs::calendar"]
+
+[[ability]]
+id = "sequence.indexof"
+upstream = "Sequence::indexOf"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::boundaries"]
+
+[[ability]]
+id = "sequence.get"
+upstream = "Sequence::get"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.sort"
+upstream = "Sequence::sort"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.unshift"
+upstream = "Sequence::unshift"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.push"
+upstream = "Sequence::push"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.insert"
+upstream = "Sequence::insert"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.set"
+upstream = "Sequence::set"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.remove"
+upstream = "Sequence::remove"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "sequence.filter"
+upstream = "Sequence::filter"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.clear"
+upstream = "Sequence::clear"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.sorted"
+upstream = "Sequence::sorted"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.map"
+upstream = "Sequence::map"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "sequence.reduce"
+upstream = "Sequence::reduce"
+status = "diverged"
+core = true
+reason = "Native collections and iterators use positional indexes."
+
+[[ability]]
+id = "unprocessableinterval.duetomissingoverlaps"
+upstream = "UnprocessableInterval::dueToMissingOverlaps"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]
+
+[[ability]]
+id = "unprocessableinterval.duetomissinggaps"
+upstream = "UnprocessableInterval::dueToMissingGaps"
+status = "covered"
+core = true
+tests = ["crates/laravel-rust-period/tests/operations.rs::operations"]

@@ -1,7 +1,7 @@
 <?php
 
 // Runs every case in ../cases through league/period and writes ../fixtures/<group>.json with a
-// provenance header. Replace the dispatch with the package's calls.
+// provenance header.
 
 declare(strict_types=1);
 
@@ -40,7 +40,6 @@ foreach (glob($casesDir . '/*.json') ?: [] as $file) {
 /** @param array<string, mixed> $case */
 function dispatch(array $case): mixed
 {
-    return match ($case['fn']) {
-        default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
-    };
+    require_once __DIR__.'/oracle.php';
+    return evaluate($case['input']);
 }

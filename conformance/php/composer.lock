@@ -1,0 +1,110 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state",
+        "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
+        "This file is @generated automatically"
+    ],
+    "content-hash": "88e62dfa7cb54b5a36015c4c11ec4256",
+    "packages": [
+        {
+            "name": "league/period",
+            "version": "5.4.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/thephpleague/period.git",
+                "reference": "19604a9d3d318b24899d6e301b37170ab7f4a5d2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/thephpleague/period/zipball/19604a9d3d318b24899d6e301b37170ab7f4a5d2",
+                "reference": "19604a9d3d318b24899d6e301b37170ab7f4a5d2",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.2"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.95.1",
+                "phpstan/phpstan": "^2.2.15",
+                "phpstan/phpstan-deprecation-rules": "^2.0.5",
+                "phpstan/phpstan-phpunit": "^2.0.18",
+                "phpstan/phpstan-strict-rules": "^2.0.12",
+                "phpunit/phpunit": "^11.5.55 || ^12.5.23 || ^13.3.4",
+                "rector/rector": "^2.6.7",
+                "symfony/polyfill-time": "^1.42",
+                "symfony/var-dumper": "^6.4.15 || ^v7.4.8 || ^v8.0.8"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-master": "5.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "League\\Period\\": "src"
+                },
+                "exclude-from-classmap": [
+                    "src/**Test.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Ignace Nyamagana Butera",
+                    "email": "nyamsprod@gmail.com",
+                    "homepage": "https://github.com/nyamsprod/",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Time range API for PHP",
+            "homepage": "http://period.thephpleague.com",
+            "keywords": [
+                "boundaries",
+                "calendar",
+                "collection",
+                "date",
+                "dateinterval",
+                "dateperiod",
+                "datetime",
+                "gap",
+                "intersections",
+                "interval",
+                "period",
+                "range",
+                "schedule",
+                "sequence",
+                "time",
+                "timeline",
+                "unions"
+            ],
+            "support": {
+                "docs": "https://period.thephpleague.com",
+                "issues": "https://github.com/thephpleague/period/issues",
+                "source": "https://github.com/thephpleague/period"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/sponsors/nyamsprod",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-09-25T17:24:01+00:00",
+            "published-time": "2026-09-25T17:27:14+00:00"
+        }
+    ],
+    "packages-dev": [],
+    "aliases": [],
+    "minimum-stability": "stable",
+    "stability-flags": {},
+    "prefer-stable": false,
+    "prefer-lowest": false,
+    "platform": {
+        "php": "^8.4"
+    },
+    "platform-dev": {},
+    "plugin-api-version": "2.11.0"
+}

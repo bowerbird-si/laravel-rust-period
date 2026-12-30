@@ -20,3 +20,12 @@ scripts/kit parity check     # fails if the committed fixtures differ from what 
 ```
 
 Never edit a fixture by hand. The php-parity skill describes cases, diffs and differences from PHP.
+
+## Differential run
+
+After Composer installs the pinned project, run `php conformance/php/compare.php`
+into a temporary JSON Lines file. Set `PERIOD_CORPUS` to its absolute path and run
+`cargo test --test calendar` or the Go twin’s `go test . -run TestCalendar`.
+The first 64 of 21,000 records extend the committed regression cases with signed durations.
+The stream varies zone, date, fractional seconds, bounds, duration and relative placement and mixed positive and negative calendar terms.
+The tests compare each output by position in the array built in `php/oracle.php`.

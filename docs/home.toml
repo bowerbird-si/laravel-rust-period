@@ -1,0 +1,19 @@
+tagline = "Check booking conflicts and split calendar intervals in Laravel for Rust."
+lead = "Choose whether each endpoint counts. Find free time between bookings, iterate a date range in either direction and draw a plain-text timeline."
+install = "cargo add laravel-rust-period@0.1.0"
+
+[[feature]]
+title = "Booking boundaries"
+text = "Allow adjacent reservations while rejecting overlapping dates."
+
+[[feature]]
+title = "Calendar arithmetic"
+text = "Add a local day or a fixed number of hours across clock changes."
+
+[[feature]]
+title = "Lazy ranges"
+text = "Stop after the first few dates, even for a long reporting window."
+
+[[feature]]
+title = "Text timelines"
+text = "Draw labelled intervals in a command or a report."
