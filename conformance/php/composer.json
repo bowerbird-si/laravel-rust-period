@@ -1,0 +1,13 @@
+{
+    "name": "bowerbird-si/laravel-rust-period-conformance",
+    "description": "The PHP oracle for laravel-rust-period's conformance fixtures.",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.4",
+        "league/period": "5.4.0"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
